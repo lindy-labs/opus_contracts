@@ -68,7 +68,7 @@ Note that if a Trove only deposits one type of collateral, then the weighted ave
 
 ## When do I need to repay my loan?
 
-You can repay your loan at any time, but your trove may be liquidated if your loan-to-value (LTV) ratio is below your trove's threshold.
+You can repay your loan at any time, but your trove may be liquidated if your loan-to-value (LTV) ratio is above your trove's threshold.
 
 ## What happens if my Trove is liquidated?
 
