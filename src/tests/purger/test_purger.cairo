@@ -382,7 +382,9 @@ mod test_purger {
         );
 
         common::assert_asset_balances_equalish(
-            freed_assets, expected_freed_assets, 10_u128, // error margin
+            freed_assets,
+            expected_freed_assets,
+            10_u128, // error margin
             'wrong freed asset amount',
         );
 
@@ -800,8 +802,12 @@ mod test_purger {
                 assert(penalty < expected_penalty, 'rm penalty not lower');
                 assert(max_close_amt > expected_rm_max_close_amt_lower_bound, 'rm max close amt too low');
             } else {
-                common::assert_equalish(penalty, expected_penalty, (RAY_PERCENT / 10).into(), // 0.1%
-                'wrong penalty');
+                common::assert_equalish(
+                    penalty,
+                    expected_penalty,
+                    (RAY_PERCENT / 10).into(), // 0.1%
+                    'wrong penalty',
+                );
                 common::assert_equalish(
                     max_close_amt, expected_max_close_amt, (WAD_ONE / 10).into(), 'wrong max close amt',
                 );
@@ -890,7 +896,9 @@ mod test_purger {
         );
 
         common::assert_asset_balances_equalish(
-            compensation, expected_compensation, 10_u128, // error margin
+            compensation,
+            expected_compensation,
+            10_u128, // error margin
             'wrong freed asset amount',
         );
 
@@ -1102,7 +1110,9 @@ mod test_purger {
             );
 
             common::assert_asset_balances_equalish(
-                compensation, expected_compensation, 10_u128, // error margin
+                compensation,
+                expected_compensation,
+                10_u128, // error margin
                 'wrong freed asset amount',
             );
 
@@ -1522,7 +1532,9 @@ mod test_purger {
             );
 
             common::assert_asset_balances_equalish(
-                compensation, expected_compensation, 10_u128, // error margin
+                compensation,
+                expected_compensation,
+                10_u128, // error margin
                 'wrong freed asset amount',
             );
 
@@ -1776,7 +1788,9 @@ mod test_purger {
                 );
 
                 common::assert_asset_balances_equalish(
-                    compensation, expected_compensation, 10_u128, // error margin
+                    compensation,
+                    expected_compensation,
+                    10_u128, // error margin
                     'wrong freed asset amount',
                 );
 

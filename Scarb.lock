@@ -27,21 +27,21 @@ dependencies = [
 
 [[package]]
 name = "sncast_std"
-version = "0.52.0"
+version = "0.62.1"
 source = "registry+https://scarbs.xyz/"
-checksum = "sha256:19aa29c5c8952f410d72357f165a04640c8cc0efd678b53ad70d222ab785fec4"
+checksum = "sha256:3d9f11a69001c192e16d8439bb5eb1f118c1ba9e508a9a8876b1ec1430311cc1"
 
 [[package]]
 name = "snforge_scarb_plugin"
-version = "0.52.0"
+version = "0.65.0"
 source = "registry+https://scarbs.xyz/"
-checksum = "sha256:c33027f8ac078e4bbfc0bd1b7e7849ffe2e6bdd6c24649d0b5ede145095b4743"
+checksum = "sha256:1bee8ed34889c052841a3f159d642fc3932394ebbaaa5c38ef51c47f9a0328a8"
 
 [[package]]
 name = "snforge_std"
-version = "0.52.0"
+version = "0.65.0"
 source = "registry+https://scarbs.xyz/"
-checksum = "sha256:db8d395191bb2b526c44cee65b10a4044dc59e23a1c1d8009a73c7035760ed6b"
+checksum = "sha256:b37d86670e0713b710e67e647d6619d417690e26837ca11835a3ba9ecc2d0889"
 dependencies = [
  "snforge_scarb_plugin",
 ]

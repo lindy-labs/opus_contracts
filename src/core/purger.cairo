@@ -179,9 +179,9 @@ pub mod purger {
             let trove_health: Health = self.shrine.read().get_trove_health(trove_id);
 
             match self.preview_absorb_internal(trove_health) {
-                Option::Some((
-                    penalty, max_absorption_amt, _, compensation, _, _,
-                )) => { Option::Some((penalty, max_absorption_amt, compensation)) },
+                Option::Some((penalty, max_absorption_amt, _, compensation, _, _)) => {
+                    Option::Some((penalty, max_absorption_amt, compensation))
+                },
                 Option::None => Option::None,
             }
         }

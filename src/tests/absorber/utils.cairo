@@ -56,8 +56,9 @@ pub mod absorber_utils {
     pub const veOPUS_BLESS_AMT: u128 = 990 * WAD_ONE; // 990 (Wad)
     pub const REWARD_AMTS_PER_BLESSING: [u128; 2] = [OPUS_BLESS_AMT, veOPUS_BLESS_AMT];
 
-    pub const PROVIDER_ASSET_AMTS: [u128; 2] = [20 * WAD_ONE, // 20 (Wad) - ETH
-    100000000 // 1 (10 ** 8) - BTC
+    pub const PROVIDER_ASSET_AMTS: [u128; 2] = [
+        20 * WAD_ONE, // 20 (Wad) - ETH
+        100000000 // 1 (10 ** 8) - BTC
     ];
 
     pub const FIRST_UPDATE_ASSET_AMTS: [u128; 2] = [
@@ -196,8 +197,10 @@ pub mod absorber_utils {
 
     pub fn absorber_with_first_provider(
         classes: Option<AbsorberTestClasses>,
-    ) -> (AbsorberTestConfig, ContractAddress, // provider
-    Wad // provided amount
+    ) -> (
+        AbsorberTestConfig,
+        ContractAddress, // provider
+        Wad // provided amount
     ) {
         let AbsorberTestConfig { shrine, sentinel, abbot, absorber, yangs, gates } = absorber_deploy(classes);
 
