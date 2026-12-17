@@ -4,3 +4,6 @@ target/
 snfoundry_trace/
 coverage.lcov
 coverage_report/
+
+mainnet_admin.json
+mainnet_admin_keystore.json
