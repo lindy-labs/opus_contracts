@@ -3,9 +3,9 @@ version = 1
 
 [[package]]
 name = "access_control"
-version = "0.5.0"
+version = "0.6.0"
 source = "registry+https://scarbs.xyz/"
-checksum = "sha256:c0d72a9247e9833eee8ffaf32e85094c149ae479377e384a724a3505853a2b39"
+checksum = "sha256:ecc5ad6515b28855b12ea5b48e25b5792f8572a641d47aff99ba415835298d25"
 
 [[package]]
 name = "opus"
@@ -33,6 +33,6 @@ dependencies = [
 
 [[package]]
 name = "wadray"
-version = "0.6.1"
+version = "0.7.0"
 source = "registry+https://scarbs.xyz/"
-checksum = "sha256:09bd9792f7f91b3fdfabca48e77cc141c53ccdbbcb957c28ce222eac864a92d1"
+checksum = "sha256:80d206967c9053d4704c2641fa891ec97450e71bbb7ca82a3c3d9ddc54e1d08c"
