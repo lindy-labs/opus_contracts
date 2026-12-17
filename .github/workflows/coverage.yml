@@ -122,9 +122,27 @@ jobs:
           cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_suspended.lcov
           rm -rf snfoundry_trace/
 
+      - name: Run Purger tests for liquidation - threshold cases (1/3) and generate coverage
+        run: |
+          scarb --profile coverage test test_liquidate_threshold1 --save-trace-data
+          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_threshold1.lcov
+          rm -rf snfoundry_trace/
+
+      - name: Run Purger tests for liquidation - threshold cases (2/3) and generate coverage
+        run: |
+          scarb --profile coverage test test_liquidate_threshold2 --save-trace-data
+          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_threshold2.lcov
+          rm -rf snfoundry_trace/
+
+      - name: Run Purger tests for liquidation - threshold cases (3/3) and generate coverage
+        run: |
+          scarb --profile coverage test test_liquidate_threshold3 --save-trace-data
+          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_threshold3.lcov
+          rm -rf snfoundry_trace/
+
       - name: Run Purger tests for liquidation - remaining tests and generate coverage
         run: |
-          scarb --profile coverage test liquidate --skip test_liquidate_suspended_yang_threshold_near_zero --save-trace-data
+          scarb --profile coverage test liquidate --skip test_liquidate_suspended_yang_threshold_near_zero --skip test_liquidate_threshold1 --skip test_liquidate_threshold2 --skip test_liquidate_threshold3 --save-trace-data
           cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_remaining.lcov
           rm -rf snfoundry_trace/
 
