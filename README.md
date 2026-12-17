@@ -8,10 +8,6 @@ Starknet contracts of [Opus](https://opus.money).
 
 You need to install [Scarb](https://docs.swmansion.com/scarb/docs.html) to compile the Cairo smart contracts. We recommend [installing via `asdf`](https://docs.swmansion.com/scarb/download.html#install-via-asdf). You also need [Starknet Foundry](https://github.com/foundry-rs/starknet-foundry) to run the tests. The versions of Scarb and Starknet Foundry are pinned in `.tool-versions`.
 
-### Deployment and Devnet
-
-The scripts that deploy Opus and simulate activity on a local Devnet are in the `deployment` package of [opus-infra](https://github.com/lindy-labs/opus-infra), together with a Devnet state file with Opus deployed. They declare the contract classes that its `npm run copy_artifacts` builds from this repository. Its README describes how to start a Devnet with Opus and how to refresh the classes.
-
 ### Addresses
 
 #### Mainnet
