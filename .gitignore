@@ -7,3 +7,6 @@ coverage_report/
 
 mainnet_admin.json
 mainnet_admin_keystore.json
+
+sepolia_admin.json
+sepolia_admin_keystore.json
