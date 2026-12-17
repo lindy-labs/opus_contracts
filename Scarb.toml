@@ -3,12 +3,11 @@ name = "opus"
 version = "1.2.0"
 edition = "2024_07"
 
-[workspace]
-members = ["scripts"]
-
-# Build each contract as a standalone JSON file
+# Build each contract as standalone Sierra and CASM JSON files; the deployment package in opus-infra copies both
+# for every class it declares
 [[target.starknet-contract]]
 sierra = true
+casm = true
 # strict libfuncs check - throw a compilation error
 # when the code uses a libfunc that is not allowed
 allowed-libfuncs-deny = true
@@ -28,8 +27,6 @@ snforge_std = ">= 0.65.0"
 assert_macros = ">= 2.22.0"
 
 [scripts]
-restart_devnet = "rm devnet_dump.json 2> /dev/null; starknet-devnet --seed 1087810753 --gas-price 1000 --initial-balance 1000000000000000000000000 --dump-on exit --dump-path devnet_dump.json"
-load_devnet = "starknet-devnet --seed 1087810753 --gas-price 1000 --initial-balance 1000000000000000000000000 --dump-path devnet_dump.json"
 test = "snforge test"
 
 [tool.scarb]

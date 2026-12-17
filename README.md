@@ -6,15 +6,11 @@ Starknet contracts of [Opus](https://opus.money).
 
 ### Prerequisites
 
-To run Opus locally, you'll need to install [starknet-devnet-rs](https://github.com/0xSpaceShard/starknet-devnet-rs). If you already have the tools installed, please ensure you are running the most up-to-date versions. Next, you need to install [Scarb](https://docs.swmansion.com/scarb/docs.html) to compile the Cairo smart contracts. We recommend [installing via `asdf`](https://docs.swmansion.com/scarb/download.html#install-via-asdf). Finally, you need to install [Starknet Foundry](https://github.com/foundry-rs/starknet-foundry).
+You need to install [Scarb](https://docs.swmansion.com/scarb/docs.html) to compile the Cairo smart contracts. We recommend [installing via `asdf`](https://docs.swmansion.com/scarb/download.html#install-via-asdf). You also need [Starknet Foundry](https://github.com/foundry-rs/starknet-foundry) to run the tests. The versions of Scarb and Starknet Foundry are pinned in `.tool-versions`.
 
-### Setup
+### Deployment and Devnet
 
-In one shell, run `scarb run load_devnet` to boot up a Devnet instance with the initial deployment and setup of contracts based on the `devnet_dump.json` state file. The RPC address of this Devnet instance is `http://localhost:5050`.
-
-To start a clean Devnet instance, run `scarb run restart_devnet`. In another shell, from the `scripts` directory, run `scarb run deploy_devnet -p deployment`. That will compile and deploy the contracts on the local Devnet and do the initial required setup.
-
-Once you kill your Devnet instance, the state is lost unless the latest `devnet_dump.json` state file is committed. 
+The scripts that deploy Opus and simulate activity on a local Devnet are in the `deployment` package of [opus-infra](https://github.com/lindy-labs/opus-infra), together with a Devnet state file with Opus deployed. They declare the contract classes that its `npm run copy_artifacts` builds from this repository. Its README describes how to start a Devnet with Opus and how to refresh the classes.
 
 ### Addresses
 
