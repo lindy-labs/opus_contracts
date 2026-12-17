@@ -20,12 +20,9 @@ jobs:
       - uses: foundry-rs/setup-snfoundry@v4
 
       - name: Install cairo-coverage
-        run: |
-          for attempt in 1 2 3 4 5; do
-            curl -fsSL https://raw.githubusercontent.com/software-mansion/cairo-coverage/main/scripts/install.sh | sh && exit 0
-            sleep $((attempt * 10))
-          done
-          exit 1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: curl -fsSL https://raw.githubusercontent.com/software-mansion/cairo-coverage/main/scripts/install.sh | sh -s -- v0.7.1
 
       # Each shard runs in its own short job: the runner died on long jobs, at a
       # different step each time, so wall time is the risk factor. A dead leg is
