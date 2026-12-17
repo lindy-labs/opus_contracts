@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [light, purger_setup, purger_absorption, purger_liquidation, tail]
+        shard: [light, purger_setup, purger_partial_1, purger_partial_2, purger_liquidation, tail]
     steps:
       - uses: actions/checkout@v4
       - uses: software-mansion/setup-scarb@v1
@@ -48,8 +48,19 @@ jobs:
               cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_entire.lcov
               rm -rf snfoundry_trace/
               ;;
-            purger_absorption)
-              for keep in group1_ group2_ group3_ group4_; do
+            purger_partial_1)
+              for keep in group1_ group2_; do
+                skips=""
+                for skip in group1_ group2_ group3_ group4_; do
+                  [ "$skip" != "$keep" ] && skips="$skips --skip $skip"
+                done
+                scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt $skips --save-trace-data
+                cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_${keep%_}.lcov
+                rm -rf snfoundry_trace/
+              done
+              ;;
+            purger_partial_2)
+              for keep in group3_ group4_; do
                 skips=""
                 for skip in group1_ group2_ group3_ group4_; do
                   [ "$skip" != "$keep" ] && skips="$skips --skip $skip"
