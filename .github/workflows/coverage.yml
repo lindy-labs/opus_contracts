@@ -116,10 +116,16 @@ jobs:
           cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_3.lcov
           rm -rf snfoundry_trace/
 
-      - name: Run Purger tests for liquidation - suspended yang threshold near zero and generate coverage
+      - name: Run Purger tests for liquidation - suspended yang threshold near zero (1/2) and generate coverage
         run: |
-          scarb --profile coverage test test_liquidate_suspended_yang_threshold_near_zero --save-trace-data
-          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_suspended.lcov
+          scarb --profile coverage test test_liquidate_suspended_yang_threshold_near_zero --skip ray_percent_ray_percent_10 --save-trace-data
+          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_suspended_0.lcov
+          rm -rf snfoundry_trace/
+
+      - name: Run Purger tests for liquidation - suspended yang threshold near zero (2/2) and generate coverage
+        run: |
+          scarb --profile coverage test test_liquidate_suspended_yang_threshold_near_zero --skip 50_ray_percent --save-trace-data
+          cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_purger_liquidate_suspended_1.lcov
           rm -rf snfoundry_trace/
 
       - name: Run Purger tests for liquidation - threshold cases (1/3) and generate coverage
