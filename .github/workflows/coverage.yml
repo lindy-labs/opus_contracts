@@ -7,11 +7,11 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [light, purger_setup, purger_partial_1, purger_partial_2, purger_liquidation, tail]
+        shard: [light, purger_setup, purger_group1, purger_group2, purger_group3, purger_group4, purger_liquidation, tail]
     steps:
       - uses: actions/checkout@v4
       - uses: software-mansion/setup-scarb@v1
@@ -48,27 +48,25 @@ jobs:
               cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_entire.lcov
               rm -rf snfoundry_trace/
               ;;
-            purger_partial_1)
-              for keep in group1_ group2_; do
-                skips=""
-                for skip in group1_ group2_ group3_ group4_; do
-                  [ "$skip" != "$keep" ] && skips="$skips --skip $skip"
-                done
-                scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt $skips --save-trace-data
-                cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_${keep%_}.lcov
-                rm -rf snfoundry_trace/
-              done
+            purger_group1)
+              scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt --skip group2_ --skip group3_ --skip group4_ --save-trace-data
+              cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_group1.lcov
+              rm -rf snfoundry_trace/
               ;;
-            purger_partial_2)
-              for keep in group3_ group4_; do
-                skips=""
-                for skip in group1_ group2_ group3_ group4_; do
-                  [ "$skip" != "$keep" ] && skips="$skips --skip $skip"
-                done
-                scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt $skips --save-trace-data
-                cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_${keep%_}.lcov
-                rm -rf snfoundry_trace/
-              done
+            purger_group2)
+              scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt --skip group1_ --skip group3_ --skip group4_ --save-trace-data
+              cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_group2.lcov
+              rm -rf snfoundry_trace/
+              ;;
+            purger_group3)
+              scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt --skip group1_ --skip group2_ --skip group4_ --save-trace-data
+              cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_group3.lcov
+              rm -rf snfoundry_trace/
+              ;;
+            purger_group4)
+              scarb --profile coverage test test_partial_absorb_with_redistribution_below_trove_debt --skip group1_ --skip group2_ --skip group3_ --save-trace-data
+              cairo-coverage run $(find snfoundry_trace -name "*.json" -type f) --output-path coverage_partial_absorb_below_group4.lcov
+              rm -rf snfoundry_trace/
               ;;
             purger_liquidation)
               scarb --profile coverage test test_liquidate_suspended_yang_threshold_near_zero --skip ray_percent_ray_percent_10 --save-trace-data
