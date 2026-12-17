@@ -114,7 +114,11 @@ jobs:
           sudo apt-get update && sudo apt-get install -y lcov
           lcov $(find . -name "*.lcov" -printf "-a %p ") -o coverage_final.lcov
 
+      # The Coveralls token does not reach fork pull requests, so the upload
+      # only runs where it can authenticate; the merged report is always in
+      # this job's logs and the per-shard reports in the artifacts.
       - name: Coveralls GitHub Action
+        if: github.event_name == 'push'
         uses: coverallsapp/github-action@v2.0.0
         with:
           file: coverage_final.lcov
