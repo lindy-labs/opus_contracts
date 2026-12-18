@@ -1,0 +1,7 @@
+[sncast.mainnet]
+account = "mainnet_admin.json"
+keystore = "mainnet_admin_keystore.json"
+url = "https://starknet.publicnode.com"
+
+[sncast.sepolia]
+url = "https://starknet-sepolia-rpc.publicnode.com"

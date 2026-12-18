@@ -6,15 +6,7 @@ Starknet contracts of [Opus](https://opus.money).
 
 ### Prerequisites
 
-To run Opus locally, you'll need to install [starknet-devnet-rs](https://github.com/0xSpaceShard/starknet-devnet-rs). If you already have the tools installed, please ensure you are running the most up-to-date versions. Next, you need to install [Scarb](https://docs.swmansion.com/scarb/docs.html) to compile the Cairo smart contracts. We recommend [installing via `asdf`](https://docs.swmansion.com/scarb/download.html#install-via-asdf). Finally, you need to install [Starknet Foundry](https://github.com/foundry-rs/starknet-foundry).
-
-### Setup
-
-In one shell, run `scarb run load_devnet` to boot up a Devnet instance with the initial deployment and setup of contracts based on the `devnet_dump.json` state file. The RPC address of this Devnet instance is `http://localhost:5050`.
-
-To start a clean Devnet instance, run `scarb run restart_devnet`. In another shell, from the `scripts` directory, run `scarb run deploy_devnet -p deployment`. That will compile and deploy the contracts on the local Devnet and do the initial required setup.
-
-Once you kill your Devnet instance, the state is lost unless the latest `devnet_dump.json` state file is committed. 
+You need to install [Scarb](https://docs.swmansion.com/scarb/docs.html) to compile the Cairo smart contracts. We recommend [installing via `asdf`](https://docs.swmansion.com/scarb/download.html#install-via-asdf). You also need [Starknet Foundry](https://github.com/foundry-rs/starknet-foundry) to run the tests. The versions of Scarb and Starknet Foundry are pinned in `.tool-versions`.
 
 ### Addresses
 
@@ -47,10 +39,10 @@ Once you kill your Devnet instance, the state is lost unless the latest `devnet_
 | Gate[xtBTC]  | `0x0073348c89345735938f1ebc5b237f034bb63874e895311c5db0b29a15e9908a` | `v1.0.0` |
 | Gate[xLBTC]  | `0x0616551ebe73c1ea97ad2d7c7c9575039cc456fea5c8529701a39cc9c0ad4805` | `v1.0.0` |
 | Gate[xsBTC]  | `0x06a5bac0cdaa7126e32dd478c86f84906f4a7ff597cbaa9b0d537312887f5a19` | `v1.0.0` |
-| Pragma      | `0x0057d26f86d5c9bc51b6b8322bba9ac92fee7207df1e7e6423a322b22b74e562` | `main` branch |
+| Pragma      | `0x0057d26f86d5c9bc51b6b8322bba9ac92fee7207df1e7e6423a322b22b74e562` | `v1.3.0` |
 | Purger      | `0x02cef5286b554f4122a2070bbd492a95ad810774903c92633979ed54d51b04ca` | `v1.1.0` |
 | Receptor    | `0x059c159d9a87a34f17c4991e81b0d937aaf86a29f682ce0951536265bd6a1678` | `v1.1.0` |
-| Seer        | `0x076baf9a48986ae11b144481aec7699823d7ebc5843f30cf47b053ebfe579824` | `v1.1.0` as `seer_v2` |
+| Seer        | `0x076baf9a48986ae11b144481aec7699823d7ebc5843f30cf47b053ebfe579824` | `v1.3.0` |
 | Sentinel    | `0x06428ec3221f369792df13e7d59580902f1bfabd56a81d30224f4f282ba380cd` | `v1.0.0` |
 | Shrine      | `0x0498edfaf50ca5855666a700c25dd629d577eb9afccdf3b5977aec79aee55ada` | `v1.0.0` |
 | Transmuter[USDC] (Restricted) | `0x079eaeb2891acc0d884d22f2626adb734a0ab4038a56c5029c7127e4e9f59bd8` | `v1.2.0` |

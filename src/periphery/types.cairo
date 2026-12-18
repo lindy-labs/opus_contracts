@@ -45,4 +45,3 @@ pub struct ShrineAssetInfo {
     pub ceiling: u128, // Maximum amount of yang's asset in Shrine
     pub deposited_value: Wad // Value of yang deposited in Shrine
 }
-

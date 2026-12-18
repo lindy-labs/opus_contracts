@@ -139,22 +139,26 @@ pub mod purger_utils {
         array![
             // First threshold of 65% (Ray)
             array![ // 71.18% (Ray) - LTV at which maximum penalty of 12.5% is first reached
-                711800000000000000000000000_u128.into(), max_possible_penalty_ltv,
+                711800000000000000000000000_u128.into(),
+                max_possible_penalty_ltv,
             ]
                 .span(),
             // Second threshold of 70% (Ray)
             array![ // 76.65% (Ray) - LTV at which maximum penalty of 12.5% is first reached
-                766500000000000000000000000_u128.into(), max_possible_penalty_ltv,
+                766500000000000000000000000_u128.into(),
+                max_possible_penalty_ltv,
             ]
                 .span(),
             // Third threshold of 75% (Ray)
             array![ // 82.13% (Ray) - LTV at which maximum penalty of 12.5% is reached
-                821300000000000000000000000_u128.into(), max_possible_penalty_ltv,
+                821300000000000000000000000_u128.into(),
+                max_possible_penalty_ltv,
             ]
                 .span(),
             // Fourth threshold of 78.74% (Ray)
             array![ // 86.2203% (Ray) - LTV at which maximum penalty of 12.5% is reached
-                862203000000000000000000000_u128.into(), 862222200000000000000000000_u128.into(),
+                862203000000000000000000000_u128.into(),
+                862222200000000000000000000_u128.into(),
             ]
                 .span(),
         ]
@@ -170,36 +174,47 @@ pub mod purger_utils {
         array![
             // First threshold of 78.75% (Ray)
             array![ // 86.23% (Ray) - Greater than LTV at which maximum penalty of 12.5% is last reached
-                862300000000000000000000000_u128.into(), ninety_nine_pct, exceed_hundred_pct,
+                862300000000000000000000000_u128.into(),
+                ninety_nine_pct,
+                exceed_hundred_pct,
             ]
                 .span(),
             // Second threshold of 80% (Ray)
             array![ // 86.9% (Ray) - LTV at which maximum penalty is reached
-                869000000000000000000000000_u128.into(), ninety_nine_pct, exceed_hundred_pct,
+                869000000000000000000000000_u128.into(),
+                ninety_nine_pct,
+                exceed_hundred_pct,
             ]
                 .span(),
             // Third threshold of 90% (Ray)
             array![ // 92.1% (Ray) - LTV at which maximum penalty is reached
-                921000000000000000000000000_u128.into(), ninety_nine_pct, exceed_hundred_pct,
+                921000000000000000000000000_u128.into(),
+                ninety_nine_pct,
+                exceed_hundred_pct,
             ]
                 .span(),
             // Fourth threshold of 96% (Ray)
             array![ // Max penalty is already exceeded, so we simply increase the LTV by the smallest unit
-                (96 * RAY_PERCENT + 1).into(), ninety_nine_pct, exceed_hundred_pct,
+                (96 * RAY_PERCENT + 1).into(),
+                ninety_nine_pct,
+                exceed_hundred_pct,
             ]
                 .span(),
             // Fifth threshold of 97% (Ray)
             // This is the highest possible threshold because it may not be possible to charge a
             // penalty after deducting compensation at this LTV and beyond
             array![ // Max penalty is already exceeded, so we simply increase the LTV by the smallest unit
-                (97 * RAY_PERCENT + 1).into(), ninety_nine_pct, exceed_hundred_pct,
+                (97 * RAY_PERCENT + 1).into(),
+                ninety_nine_pct,
+                exceed_hundred_pct,
             ]
                 .span(),
             // Sixth threshold of 99% (Ray)
             // Note that this threshold should not be used because it makes absorber
             // providers worse off, but it should not break the purger's logic.
             array![ // Max penalty is already exceeded, so we simply increase the LTV by the smallest unit
-                (99 * RAY_PERCENT + 1).into(), exceed_hundred_pct,
+                (99 * RAY_PERCENT + 1).into(),
+                exceed_hundred_pct,
             ]
                 .span(),
         ]
@@ -253,9 +268,11 @@ pub mod purger_utils {
     }
 
     pub fn interesting_yang_amts_for_redistributed_trove() -> Span<Span<u128>> {
-        array![TARGET_TROVE_YANG_ASSET_AMTS.span(), // Dust yang case
-        // 20 (Wad) ETH, 100E-8 (WBTC decimals) WBTC
-        array![20 * WAD_ONE, 100_u128].span()].span()
+        array![
+            TARGET_TROVE_YANG_ASSET_AMTS.span(), // Dust yang case
+            // 20 (Wad) ETH, 100E-8 (WBTC decimals) WBTC
+            array![20 * WAD_ONE, 100_u128].span()
+        ].span()
     }
 
     pub fn inoperational_absorber_yin_cases() -> Span<Wad> {

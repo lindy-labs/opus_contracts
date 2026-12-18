@@ -419,7 +419,9 @@ mod test_transmuter {
                 let preview: Wad = transmuter.preview_transmute(transmute_amt);
                 let expected: Wad = *expected_wad_transmuted_amts_copy.pop_front().unwrap();
                 common::assert_equalish(
-                    preview, expected, (WAD_ONE / 100).into(), // error margin
+                    preview,
+                    expected,
+                    (WAD_ONE / 100).into(), // error margin
                     'wrong preview transmute amt',
                 );
 
@@ -609,7 +611,9 @@ mod test_transmuter {
                 let preview: u128 = transmuter.preview_reverse(reverse_yin_amt);
                 let expected: u128 = *expected_reversed_asset_amts.pop_front().unwrap();
                 common::assert_equalish(
-                    preview, expected, (asset_decimal_scale / 100), // error margin
+                    preview,
+                    expected,
+                    (asset_decimal_scale / 100), // error margin
                     'wrong preview reverse amt',
                 );
 

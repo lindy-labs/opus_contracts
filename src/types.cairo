@@ -261,4 +261,3 @@ pub struct ConversionRateInfo {
     // to get wad precision.
     pub conversion_rate_scale: u128,
 }
-
